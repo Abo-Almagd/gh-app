@@ -1,0 +1,30 @@
+# ============================================================================
+#  MACHINE B — DATABASE SERVER
+#  Run on the database machine:   docker compose -f docker-compose.db.yml up -d
+#  Values come from the .env file (copy .env.example -> .env and edit it).
+# ============================================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: participants-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      # Exposes 3306 so the App Server (Machine A) can connect over the network.
+      # SECURITY: restrict this port to the App Server's IP via your cloud
+      # security group / firewall — do NOT open 3306 to the public internet.
+      - "3306:3306"
+    volumes:
+      - participants-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  participants-mysql-data:
