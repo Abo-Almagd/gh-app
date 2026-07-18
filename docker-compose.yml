@@ -1,0 +1,48 @@
+# ============================================================================
+#  ALL-IN-ONE (local dev / single machine)
+#  Runs the app AND MySQL together on one host for quick testing.
+#      docker compose up -d --build
+#      -> app on http://localhost:8080
+#
+#  For the PRODUCTION split (app on Machine A, DB on Machine B) use the
+#  separate files instead:  docker-compose.app.yml + docker-compose.db.yml
+#  (see DOCKER-DEPLOY.md).
+# ============================================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: participants-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${DB_NAME:-ParticipantsDb}
+      MYSQL_USER: ${DB_USER:-appuser}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-apppass}
+    volumes:
+      - participants-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: participants-app:latest
+    container_name: participants-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # 'mysql' is the service name on the shared compose network.
+      ConnectionStrings__DefaultConnection: "Server=mysql;Port=3306;Database=${DB_NAME:-ParticipantsDb};User=${DB_USER:-appuser};Password=${DB_PASSWORD:-apppass};"
+      Database__ServerVersion: "8.0.0"
+    ports:
+      - "${APP_PORT:-8080}:8080"
+
+volumes:
+  participants-mysql-data:

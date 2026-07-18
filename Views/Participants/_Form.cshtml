@@ -1,0 +1,77 @@
+@model ParticipantsApp.Models.Participant
+@{
+    var isEdit = Model.Id != 0;
+    var action = isEdit ? "Edit" : "Create";
+    var title = isEdit ? "Edit Member" : "New Member";
+}
+
+<div class="mx-auto max-w-2xl animate-fade-up">
+    <a asp-action="Index" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-brand-600">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+        Back to list
+    </a>
+
+    <div class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card">
+        <div class="bg-gradient-to-br from-brand-500 to-brand-700 px-7 py-6 text-white">
+            <h1 class="text-2xl font-bold">@title</h1>
+            <p class="mt-1 text-sm text-brand-100">@(isEdit ? "Update the details below." : "Fill in the details to add a new member.")</p>
+        </div>
+
+        <form asp-action="@action" method="post" class="space-y-5 p-7">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly" class="hidden rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700"></div>
+
+            <div>
+                <label asp-for="Name" class="mb-1.5 block text-sm font-semibold text-slate-700"></label>
+                <input asp-for="Name" placeholder="e.g. Sarah Johnson" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100" />
+                <span asp-validation-for="Name" class="mt-1 block text-xs font-medium text-rose-600"></span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                    <label asp-for="Salary" class="mb-1.5 block text-sm font-semibold text-slate-700"></label>
+                    <input asp-for="Salary" type="number" step="0.01" placeholder="75000" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100" />
+                    <span asp-validation-for="Salary" class="mt-1 block text-xs font-medium text-rose-600"></span>
+                </div>
+                <div>
+                    <label asp-for="Age" class="mb-1.5 block text-sm font-semibold text-slate-700"></label>
+                    <input asp-for="Age" type="number" placeholder="30" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100" />
+                    <span asp-validation-for="Age" class="mt-1 block text-xs font-medium text-rose-600"></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                    <label asp-for="MobileNumber" class="mb-1.5 block text-sm font-semibold text-slate-700"></label>
+                    <input asp-for="MobileNumber" placeholder="+1 415 555 0142" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100" />
+                    <span asp-validation-for="MobileNumber" class="mt-1 block text-xs font-medium text-rose-600"></span>
+                </div>
+                <div>
+                    <label asp-for="Address" class="mb-1.5 block text-sm font-semibold text-slate-700"></label>
+                    <input asp-for="Address" placeholder="City, Country" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100" />
+                    <span asp-validation-for="Address" class="mt-1 block text-xs font-medium text-rose-600"></span>
+                </div>
+            </div>
+
+            <div>
+                <label asp-for="JobDescription" class="mb-1.5 block text-sm font-semibold text-slate-700"></label>
+                <textarea asp-for="JobDescription" rows="3" placeholder="Brief description of the role…" class="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"></textarea>
+                <span asp-validation-for="JobDescription" class="mt-1 block text-xs font-medium text-rose-600"></span>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:shadow-xl">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    @(isEdit ? "Save changes" : "Create member")
+                </button>
+                <a asp-action="Index" class="rounded-xl px-5 py-3 text-sm font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-700">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

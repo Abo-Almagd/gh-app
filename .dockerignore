@@ -1,0 +1,29 @@
+# Build artifacts (rebuilt inside the image)
+bin/
+obj/
+publish/
+out/
+
+# Secrets — never copy these into the image
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.*.Local.json
+.env
+*.pfx
+*.key
+
+# VCS / IDE / docs not needed at build time
+.git/
+.gitignore
+.vs/
+.vscode/
+.idea/
+*.md
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

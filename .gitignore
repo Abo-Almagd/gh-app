@@ -1,0 +1,46 @@
+## .NET build output
+bin/
+obj/
+out/
+publish/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.dll
+*.pdb
+
+## Rider / Visual Studio / VS Code
+.vs/
+.idea/
+.vscode/
+*.sln.docstates
+
+## ---- Secrets: never commit these ----
+# Docker/runtime environment file with real passwords (keep the .example template).
+.env
+!.env.example
+# Environment-specific settings that contain real connection strings / passwords.
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.*.Local.json
+appsettings.Local.json
+# User Secrets id-based store (dev)
+secrets.json
+*.pfx
+*.key
+
+## Logs
+*.log
+logs/
+
+## OS junk
+.DS_Store
+Thumbs.db
+
+## EF Core: keep migrations in source control, ignore only the local scratch db
+*.db
+*.db-shm
+*.db-wal
+
+## Docker local volumes (data lives in the named volume, not the repo)

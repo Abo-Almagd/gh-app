@@ -1,0 +1,18 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="mx-auto max-w-md animate-fade-up py-10 text-center">
+    <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-rose-100 text-rose-600">
+        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
+    </span>
+    <h1 class="mt-5 text-2xl font-bold text-slate-900">Something went wrong</h1>
+    <p class="mt-2 text-slate-500">An error occurred while processing your request.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="mt-4 text-xs text-slate-400">Request ID: <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono">@Model.RequestId</code></p>
+    }
+    <a asp-controller="Participants" asp-action="Index" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">
+        Go home
+    </a>
+</div>

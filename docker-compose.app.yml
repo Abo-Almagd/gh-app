@@ -1,0 +1,22 @@
+# ============================================================================
+#  MACHINE A — APP SERVER
+#  Run on the application machine:  docker compose -f docker-compose.app.yml up -d --build
+#  Values come from the .env file (copy .env.example -> .env and edit it).
+#
+#  The connection string points at the database on Machine B via DB_SERVER_IP.
+# ============================================================================
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: participants-app:latest
+    container_name: participants-app
+    restart: unless-stopped
+    environment:
+      # ---- This is the line that links the app to the database on Machine B ----
+      ConnectionStrings__DefaultConnection: "Server=${DB_SERVER_IP};Port=3306;Database=${DB_NAME};User=${DB_USER};Password=${DB_PASSWORD};"
+      Database__ServerVersion: "${DB_SERVER_VERSION:-8.0.0}"
+    ports:
+      # Host port (left) -> container port 8080. Open your browser to http://<machine-a>:8080
+      - "${APP_PORT:-8080}:8080"

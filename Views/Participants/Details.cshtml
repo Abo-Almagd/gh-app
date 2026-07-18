@@ -1,0 +1,61 @@
+@model ParticipantsApp.Models.Participant
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.Name;
+    var isAdmin = User.IsInRole("Admin");
+    var initials = string.Join("", Model.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => w[0])).ToUpper();
+    string Money(decimal v) => v.ToString("C0", CultureInfo.GetCultureInfo("en-US"));
+}
+
+<div class="mx-auto max-w-3xl animate-fade-up">
+    <a asp-action="Index" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-brand-600">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+        Back to list
+    </a>
+
+    <div class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card">
+        <div class="relative bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 px-7 py-10">
+            <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 20% 20%, white 1px, transparent 1px);background-size:22px 22px;"></div>
+            <div class="relative flex items-center gap-5">
+                <span class="grid h-20 w-20 shrink-0 place-items-center rounded-3xl bg-white/15 text-2xl font-bold text-white ring-2 ring-white/30 backdrop-blur">@initials</span>
+                <div>
+                    <h1 class="text-3xl font-extrabold text-white">@Model.Name</h1>
+                    <p class="mt-1 max-w-lg text-brand-100">@Model.JobDescription</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-px bg-slate-100 sm:grid-cols-2">
+            <div class="bg-white p-6">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Salary</p>
+                <p class="mt-1 text-2xl font-bold text-slate-900">@Money(Model.Salary)</p>
+            </div>
+            <div class="bg-white p-6">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Age</p>
+                <p class="mt-1 text-2xl font-bold text-slate-900">@Model.Age <span class="text-base font-medium text-slate-400">years</span></p>
+            </div>
+            <div class="bg-white p-6">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Mobile Number</p>
+                <p class="mt-1 text-lg font-semibold text-slate-800">@Model.MobileNumber</p>
+            </div>
+            <div class="bg-white p-6">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Address</p>
+                <p class="mt-1 text-lg font-semibold text-slate-800">@Model.Address</p>
+            </div>
+        </div>
+
+        @if (isAdmin)
+        {
+            <div class="flex items-center gap-3 border-t border-slate-100 bg-slate-50/50 px-7 py-5">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" /></svg>
+                    Edit
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-rose-600 ring-1 ring-rose-200 transition hover:bg-rose-50">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
+                    Delete
+                </a>
+            </div>
+        }
+    </div>
+</div>
